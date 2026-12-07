@@ -5,6 +5,8 @@ Brent price expressed in euros and measures how the oil / dollar correlation cha
 
 ![Price vs correlation](price_vs_correlation.png)
 
+🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/option-brent-en-euros)
+
 ## Method
 
 - Brent in USD and the dollar value in EUR are two correlated geometric Brownian motions.

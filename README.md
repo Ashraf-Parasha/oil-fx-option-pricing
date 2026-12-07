@@ -46,3 +46,7 @@ python brent_eur_option.py
 ```
 
 A detailed write-up is in `2_oil_fx_option_pricing.pdf`.
+
+---
+
+Bilal Ashraf · Master's Degree in Mathematical Engineering, Université Côte d'Azur

@@ -5,7 +5,7 @@ Brent price expressed in euros and measures how the oil / dollar correlation cha
 
 ![Price vs correlation](price_vs_correlation.png)
 
-🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/option-brent-en-euros)
+📄 [PDF report (3 pages)](2_oil_fx_option_pricing.pdf) · 🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/option-brent-en-euros)
 
 ## Method
 
@@ -45,7 +45,7 @@ pip install numpy scipy matplotlib
 python brent_eur_option.py
 ```
 
-A detailed write-up is in `2_oil_fx_option_pricing.pdf`.
+A detailed write-up is in the [PDF report](2_oil_fx_option_pricing.pdf).
 
 ---
 

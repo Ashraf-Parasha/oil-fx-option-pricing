@@ -5,7 +5,7 @@ Brent price expressed in euros and measures how the oil / dollar correlation cha
 
 ![Price vs correlation](price_vs_correlation.png)
 
-📄 [PDF report (3 pages)](2_oil_fx_option_pricing.pdf) · 🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/option-brent-en-euros)
+📄 [PDF report (4 pages)](2_oil_fx_option_pricing.pdf) · [LaTeX](2_oil_fx_option_pricing.tex) · 🇫🇷 [French version of this project](https://github.com/Ashraf-Parasha/option-brent-en-euros)
 
 ## Method
 
@@ -30,7 +30,7 @@ volatilities 35% and 8%, rates 4% (USD) and 2.5% (EUR). At-the-money call, 6 mon
 | +0.5 | 39.61% | 8.528 | 8.508 | +9.6% |
 | +0.8 | 41.68% | 8.932 | 8.925 | +15.0% |
 
-For rho = -0.30, Monte Carlo and Black-Scholes agree within 0.13%. A negative correlation
+At rho = -0.30 the validation run gives EUR 7.280 against EUR 7.270, a 0.13% gap. The sweep uses new draws, giving EUR 7.298 for the same correlation. A negative correlation
 (oil up, dollar down) makes the dollar a partial natural hedge and lowers the option price.
 
 ## Limitations

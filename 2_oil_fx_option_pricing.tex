@@ -1,0 +1,146 @@
+% Compile with XeLaTeX or Tectonic from the repository root.
+\documentclass[11pt,a4paper]{article}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\usepackage[a4paper,margin=2.2cm,top=2.2cm,bottom=2.4cm]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,array,titlesec,fancyhdr}
+\usepackage[hidelinks,bookmarksnumbered=true]{hyperref}
+\hypersetup{pdftitle={How much does a Brent call cost in euros?},pdflang={en}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0.45em}
+\setlength{\emergencystretch}{2em}
+\newcommand{\programme}{Master’s Degree in Mathematical Engineering}
+\newcommand{\university}{Université Côte d’Azur}
+\newcommand{\institution}{\programme\ \textperiodcentered\ \university}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0.3pt}
+\fancyfoot[L]{\footnotesize\institution}
+\fancyfoot[R]{\footnotesize\thepage}
+
+\titleformat{\section}[block]{\Large\bfseries}{\thesection.}{0.6em}{}[\vspace{0.1em}\titlerule]
+\titleformat{\subsection}{\large\bfseries}{\thesubsection}{0.6em}{}
+\titlespacing*{\section}{0pt}{1.2em}{0.8em}
+\titlespacing*{\subsection}{0pt}{1em}{0.4em}
+\newcommand{\reporttitle}[3]{%
+  {\large\bfseries #1}\\[0.15em]
+  {\small\institution}\par
+  \vspace{0.4em}\rule{\linewidth}{0.8pt}\par\vspace{0.8em}
+  \begin{center}
+    {\Large\bfseries #2\par}\vspace{0.4em}
+    {\large\itshape #3\par}\vspace{0.3em}
+
+  \end{center}
+  \vspace{-0.2em}\rule{\linewidth}{0.4pt}\par\vspace{0.4em}}
+\newcommand{\keybox}[1]{%
+  \par\smallskip\begingroup\setlength{\fboxrule}{0.75pt}\setlength{\fboxsep}{8pt}%
+  \noindent\fbox{\parbox{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}{#1}}\par\endgroup}
+\newcommand{\note}[1]{\par\bigskip\keybox{#1}}
+\newcommand{\fig}[2]{\par\medskip\centerline{\includegraphics[width=#1\linewidth]{#2.pdf}}\par\medskip}
+\renewcommand{\arraystretch}{1.4}
+
+\newcommand{\chart}[2]{\begin{center}\includegraphics[width=#1\linewidth]{price_vs_correlation.png}\par\smallskip
+\begin{minipage}{0.94\linewidth}\small\textbf{Figure 1.} #2\end{minipage}\end{center}}
+\begin{document}
+\reporttitle{Bilal Ashraf}
+  {How much does a Brent call cost in euros?}
+  {Oil prices, exchange rates and the cost of a six-month hedge}
+\keybox{\textbf{In brief.} With Brent at USD 80, EUR/USD at 1.10 and a correlation of $-0.30$ between oil and the euro value of a dollar, the six-month premium is €7.27 per barrel. The same contract costs €7.76 under independence. The difference comes from the way oil and currency shocks interact.}
+\section{Research question}
+An importer earns euros and buys oil in dollars. Even if the dollar price of Brent stays fixed, a more expensive dollar increases the euro invoice. Conversely, a fall in the dollar can cushion a rise in oil. How much does that interaction change the price of protection?
+\section{The contract}
+Let $S_t$ denote dollars per barrel and $Z_t$ euros per dollar. The importer faces the euro price $Y_t=S_tZ_t$. EUR/USD quotes dollars per euro, so we invert it before multiplying by the oil price.
+\[
+Z_0=\frac{1}{1.10},\qquad Y_0=80 Z_0\simeq 72.73\text{ euros per barrel}.
+\]
+A European call pays $(Y_T-K)^+=\max(Y_T-K,0)$ at maturity. We set the strike $K$ equal to the unrounded initial euro price. If a barrel costs €90 at maturity, the payoff is about €17.27. If it costs €60, the call expires unused. The premium is paid at inception in either case.
+
+\textbf{Correlation convention.} The coefficient $\rho$ describes the dependence between returns on Brent in dollars and on the dollar expressed in euros. Taking the reciprocal exchange rate reverses the sign of its log returns.
+\subsection{Illustrative inputs}
+\begin{center}
+\begin{tabular}{@{}lr@{}}\toprule
+Parameter & Value\\\midrule
+Annual oil volatility $\sigma_S$ &35\%\\
+Annual currency volatility $\sigma_Z$ &8\%\\
+Continuously compounded USD and EUR rates &4\% and 2.5\%\\
+Maturity $T$ &0.5 years\\
+Base correlation $\rho$ &$-0.30$\\\bottomrule
+\end{tabular}
+\end{center}
+All inputs are scenario assumptions. The experiment isolates correlation by holding every other input fixed.
+
+\clearpage
+\section{Pricing under the euro measure}
+\subsection{Two sources of risk}
+Treat Brent as a tradable spot asset with zero net carry beyond financing. Under the euro risk-neutral measure the model is
+\[
+\begin{aligned}
+dS_t/S_t&=(r_{\rm USD}-\rho\sigma_S\sigma_Z)\,dt+\sigma_S\,dW_t^S,\\
+dZ_t/Z_t&=(r_{\rm EUR}-r_{\rm USD})\,dt+\sigma_Z\,dW_t^Z,\\
+dW_t^S\,dW_t^Z&=\rho\,dt .
+\end{aligned}
+\]
+The product rule adds $\rho\sigma_S\sigma_Z\,dt$ to the drift of $S_tZ_t$. The quanto adjustment in the first equation cancels that term. The resulting euro asset grows at the euro rate in expectation.
+\subsection{An analytical benchmark}
+The instantaneous variance of the combined shocks is
+\[
+\sigma_Y^2=\sigma_S^2+\sigma_Z^2+2\rho\sigma_S\sigma_Z .
+\]
+The euro price follows geometric Brownian motion. With $\Phi$ the standard normal distribution function, the Black--Scholes call price is
+\[
+ C=Y_0\Phi(d_1)-K e^{-r_{\rm EUR}T}\Phi(d_2),\qquad
+ d_{1,2}=\frac{\log(Y_0/K)+(r_{\rm EUR}\pm\sigma_Y^2/2)T}{\sigma_Y\sqrt T}.
+\]
+At $\rho=-0.30$ the effective annual volatility is 33.48\%. The formula gives €7.2703.
+\subsection{A separate Monte Carlo calculation}
+Draw 200,000 pairs of independent standard normals $u$ and $v$. Set the oil shock to $u$ and the currency shock to $\rho u+\sqrt{1-\rho^2}\,v$. Simulate each terminal price with its own drift and volatility. The estimate is the average discounted payoff.
+\begin{verbatim}
+z1 = rng.standard_normal(N_PATHS)
+z2 = rho*z1 + np.sqrt(1-rho**2)*rng.standard_normal(N_PATHS)
+payoff = np.exp(-R_EUR*t) * np.maximum(oil*fx - strike_eur, 0)
+price = payoff.mean()
+se = payoff.std(ddof=1) / np.sqrt(N_PATHS)
+\end{verbatim}
+\keybox{\textbf{Validation.} The simulation gives €7.2798 with standard error €0.0267. The gap of €0.0095, or roughly 0.13\%, is below half a standard error.}
+
+\clearpage
+\section{How correlation changes the premium}
+The last column compares each analytical price with the price at $\rho=0$. Monte Carlo values are shown separately to reveal the scale of sampling noise.
+\begin{center}
+\begin{tabular}{@{}rrrrr@{}}\toprule
+$\rho$ & Euro volatility & Monte Carlo (€) & Formula (€) & Change\\\midrule
+$-0.8$ &29.00\%&6.346&6.364&$-18.0\%$\\
+$-0.5$ &31.76\%&6.951&6.923&$-10.8\%$\\
+$-0.3$ &33.48\%&7.298&7.270&$-6.3\%$\\
+$0.0$ &35.90\%&7.768&7.760&$0.0\%$\\
+$+0.3$ &38.17\%&8.244&8.218&$+5.9\%$\\
+$+0.5$ &39.61\%&8.528&8.508&$+9.6\%$\\
+$+0.8$ &41.68\%&8.932&8.925&$+15.0\%$\\\bottomrule
+\end{tabular}
+\end{center}
+\chart{.8}{At a fixed strike and maturity, the premium rises with the correlation between the two risk factors. The analytical curve and sampled estimates are close across the tested grid.}
+\subsection{Why two simulated prices appear at the same correlation}
+The program first validates the base case and then loops over the correlation grid. The random generator advances between calls. At $-0.30$ the first draw gives €7.280 to three decimals and the grid gives €7.298. Both runs use the same contract. Their shared analytical benchmark is €7.270.
+
+\clearpage
+\section{What the comparison means}
+\subsection{Interpreting the premium}
+At the base correlation, the premium is roughly 10\% of the current euro cost of a barrel. An importer comparing two quotes should distinguish the initial premium from the future payoff. The call covers increases beyond the strike. It still costs money when the oil price falls.
+
+Relative to independence, the analytical premium falls by about €0.49 per barrel at $-0.30$. For a hypothetical purchase of 10,000 barrels, a difference of this size amounts to about €4,900 in upfront cost, before trading costs.
+\subsection{When the currency offsets the oil shock}
+The covariance term can reduce the variance of the euro price. At $\rho=-0.8$, euro volatility is 29\%, well below the 35\% oil volatility. At $+0.8$, the shocks tend to reinforce one another and volatility reaches 41.68\%. Higher volatility increases the value of the call because the payoff is convex.
+
+\keybox{\textbf{Result.} Across the tested correlations the theoretical price moves from $-18.0\%$ to $+15.0\%$ relative to independence. These are scenario comparisons. They are separate from the 0.13\% numerical validation gap.}
+\section{Limitations and extensions}
+\textbf{Market inputs.} Volatility and correlation can vary across dates and maturities. A practical follow-up would align daily Brent futures and exchange-rate observations and compare rolling estimates across windows.
+
+\textbf{Contract choice.} Oil futures, storage costs and convenience yield can materially change the calculation. An option on a futures contract would require a futures-based specification, such as Black’s 1976 model under appropriate assumptions.
+
+\textbf{Model risk.} Constant volatility leaves out jumps and option smiles. For an importer buying regularly, a call on an average price would reflect the purchasing schedule more closely. Simulation could handle the resulting path dependence.
+\subsection{Replication}
+Run \texttt{python brent\_eur\_option.py} with NumPy, SciPy and Matplotlib. The script uses seed 42. Keeping the validation run before the grid preserves the sequence of random draws.
+
+
+\end{document}
